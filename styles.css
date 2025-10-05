@@ -1,0 +1,113 @@
+/*
+Author: Luis Gonzalez
+Date: 10/4/2025
+File Name: styles.css
+*/
+
+/* colors and variables */
+:root {
+    --accent: #0b3d91; /* header/footer color */
+    --muted: #f7f7f7; /* page background */
+    --text: #111; /* main text color */
+    --card: #ffffff; /* content boxes */
+}
+
+/* basic reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--muted);
+    color: var(--text);
+    line-height: 1.45;
+}
+
+/* center content */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* header */
+.site-header {
+    background: var(--accent);
+    color: white;
+    padding: 18px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+/* nav */
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .nav-list li {
+        display: inline-block;
+        margin-left: 16px;
+    }
+
+    .nav-list a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+/* main layout: two columns */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 320px; /* left flexible, right fixed */
+    gap: 24px;
+    padding: 24px 0;
+}
+
+/* content boxes */
+.left-column, .right-column {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* footer */
+.site-footer {
+    background: var(--accent);
+    color: white;
+    padding: 14px 0;
+    margin-top: 28px;
+    text-align: center;
+}
+
+/* responsive: on small screens stack columns */
+@media (max-width: 820px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .nav-list li {
+        margin-left: 0;
+        margin-right: 12px;
+        display: inline-block;
+    }
+}
